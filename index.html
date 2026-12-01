@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Glass Herbarium — A tactile botanical enigma archive from 1894.">
+  <meta name="theme-color" content="#F6F3EC">
+  <title>The Glass Herbarium — Specimen Cabinet 1894</title>
+
+  <!-- Typography: Antiquarian Editorial Serif + Archival Monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="archive-body">
+
+  <!-- Ambient Micro-Particle & Sunbeam Canvas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Physical Light Vignette & Paper Grain Layer -->
+  <div class="paper-texture" aria-hidden="true"></div>
+
+  <!-- Primary Archival Header -->
+  <header class="archive-header">
+    <div class="archive-identity">
+      <span class="ledger-tag">Cabinet Ledger № 73</span>
+      <h1 class="archive-title">The Glass Herbarium</h1>
+    </div>
+
+    <div class="archive-status">
+      <span class="status-indicator"></span>
+      <span class="status-label">Vault Sealed: 3 Botanical Keys Unsolved</span>
+    </div>
+  </header>
+
+  <!-- Main Exploration Stage -->
+  <main class="specimen-stage" id="stage" aria-label="Herbarium Examination Table">
+    
+    <!-- Stage Invitation / Narrative Hook -->
+    <div class="stage-primer">
+      <p class="primer-text">
+        <em>"Light reveals what soil has buried."</em> Drag the refraction loupe across the specimen slides to uncover Dr. Vance’s etched micro-coordinates.
+      </p>
+    </div>
+
+    <!-- Interactive Specimen Tray -->
+    <div class="specimens-grid" id="specimen-tray">
+      
+      <!-- Slide 1: Atropa Belladonna -->
+      <article class="specimen-card" data-specimen="belladonna" data-cipher="IX • LATITUDE 46.2">
+        <div class="glass-frame">
+          <div class="glass-glare"></div>
+          <div class="botanical-art belladonna-art">
+            <svg viewBox="0 0 160 260" class="specimen-svg">
+              <path class="stem" d="M80,240 C75,180 85,120 78,30" />
+              <path class="leaf leaf-left" d="M78,160 C40,150 25,120 40,95 C60,110 75,140 78,160 Z" />
+              <path class="leaf leaf-right" d="M80,130 C120,115 135,90 120,65 C100,80 82,110 80,130 Z" />
+              <circle class="berry" cx="72" cy="70" r="10" />
+              <circle class="berry" cx="90" cy="50" r="8" />
+            </svg>
+            <!-- Hidden Micro-Engraving only readable through loupe -->
+            <div class="hidden-cipher" data-text="LAT 46.204">LAT 46.204</div>
+          </div>
+          <div class="slide-label">
+            <span class="latin-name">Atropa belladonna</span>
+            <span class="slide-date">14 Oct. 1894</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 2: Papaver Somniferum -->
+      <article class="specimen-card" data-specimen="somniferum" data-cipher="IV • LONGITUDE 06.1">
+        <div class="glass-frame">
+          <div class="glass-glare"></div>
+          <div class="botanical-art somniferum-art">
+            <svg viewBox="0 0 160 260" class="specimen-svg">
+              <path class="stem" d="M80,240 C82,170 76,110 80,35" />
+              <ellipse class="pod" cx="80" cy="75" rx="22" ry="26" />
+              <path class="crown" d="M68,52 L92,52 L88,44 L72,44 Z" />
+              <path class="leaf leaf-stem" d="M80,180 C50,170 45,150 65,135 C75,150 78,165 80,180 Z" />
+            </svg>
+            <div class="hidden-cipher" data-text="LON 06.143">LON 06.143</div>
+          </div>
+          <div class="slide-label">
+            <span class="latin-name">Papaver somniferum</span>
+            <span class="slide-date">28 Aug. 1894</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 3: Lycopodium Clavatum -->
+      <article class="specimen-card" data-specimen="lycopodium" data-cipher="VII • ELEVATION 840M">
+        <div class="glass-frame">
+          <div class="glass-glare"></div>
+          <div class="botanical-art lycopodium-art">
+            <svg viewBox="0 0 160 260" class="specimen-svg">
+              <path class="stem" d="M80,240 C85,190 70,140 82,45" />
+              <path class="moss" d="M80,190 C60,175 62,155 78,145" />
+              <path class="moss" d="M81,150 C105,138 102,118 80,110" />
+              <path class="moss" d="M78,110 C58,95 62,75 80,68" />
+              <ellipse class="spore-cone" cx="82" cy="48" rx="8" ry="16" />
+            </svg>
+            <div class="hidden-cipher" data-text="ALT 840M">ALT 840M</div>
+          </div>
+          <div class="slide-label">
+            <span class="latin-name">Lycopodium clavatum</span>
+            <span class="slide-date">03 Nov. 1894</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- The Invented Feature: Draggable Tactile Refraction Loupe -->
+    <div class="inspection-loupe" id="loupe" role="region" aria-label="Magnifying Refraction Lens">
+      <div class="loupe-rim">
+        <div class="loupe-inner-glass">
+          <div class="loupe-crosshair horizontal"></div>
+          <div class="loupe-crosshair vertical"></div>
+          <div class="loupe-reading" id="loupe-reading">Hover over a specimen slide</div>
+        </div>
+      </div>
+      <div class="loupe-handle"></div>
+    </div>
+
+  </main>
+
+  <!-- Dr. Vance's Locked Field Dossier Drawer -->
+  <aside class="cipher-dossier" id="dossier" aria-label="Field Journal Keyhole">
+    <div class="dossier-tab" id="dossier-toggle">
+      <span class="dossier-icon">✦</span>
+      <span class="dossier-tab-title">Field Journal Key</span>
+    </div>
+    <div class="dossier-body">
+      <h2 class="dossier-heading">Discovered Coordinates</h2>
+      <p class="dossier-hint">Inspect every botanical slide with the refraction loupe to unlock the vault.</p>
+      
+      <div class="cipher-slots">
+        <div class="cipher-slot" id="slot-belladonna">
+          <span class="slot-symbol">I</span>
+          <span class="slot-value">Pending Inspection</span>
+        </div>
+        <div class="cipher-slot" id="slot-somniferum">
+          <span class="slot-symbol">II</span>
+          <span class="slot-value">Pending Inspection</span>
+        </div>
+        <div class="cipher-slot" id="slot-lycopodium">
+          <span class="slot-symbol">III</span>
+          <span class="slot-value">Pending Inspection</span>
+        </div>
+      </div>
+
+      <!-- Sealed Vault Trigger Button (Activates upon uncovering all 3) -->
+      <button class="vault-seal-btn" id="vault-btn" disabled>
+        Vault Locked
+      </button>
+    </div>
+  </aside>
+
+  <!-- Revealed Vault Modal / Peak Experience -->
+  <div class="vault-modal" id="vault-modal" aria-hidden="true" role="dialog">
+    <div class="vault-modal-card">
+      <button class="close-modal-btn" id="close-modal" aria-label="Close Journal">✕</button>
+      <span class="modal-preface">Cabinet № 73 — Secret Compartment</span>
+      <h3 class="modal-title">The Vanishing of Evelyn Vance</h3>
+      <p class="modal-journal-entry">
+        <em>"If you are reading this through the brass loupe, the spores have already taken root. 
+        I did not drown in Lake Geneva. The Lycopodium in the alpine shelf grows in frequencies 
+        we never dreamed of listening to. Take the lantern. Follow the coordinates: 46.204° N, 06.143° E at 840 meters."</em>
+      </p>
+      <div class="modal-signature">
+        — Dr. E. Vance, 1894
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic Module -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
