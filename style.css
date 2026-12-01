@@ -1,0 +1,602 @@
+/* ==========================================================================
+   THE GLASS HERBARIUM (1894) — DESIGN SYSTEM & LIVING MOTION
+   ========================================================================== */
+
+:root {
+  --bg-parchment: #F6F3EC;
+  --bg-parchment-deep: #EDE6D6;
+  --ink-charcoal: #1F2322;
+  --ink-faded: #545B59;
+  --sage-accent: #5E6B5D;
+  --saffron-accent: #D48B38;
+  --brass-rim: #B88A44;
+  --brass-dark: #7A5726;
+  --glass-surface: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --shadow-subtle: 0 12px 36px rgba(31, 35, 34, 0.08);
+  --shadow-loupe: 0 24px 60px rgba(45, 30, 10, 0.22);
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-archival: 'Space Grotesk', -apple-system, sans-serif;
+  --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Reset & Architecture */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-parchment);
+  color: var(--ink-charcoal);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ambient Canvas: Floating Dust Motes & Sunbeams */
+#ambient-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Paper Grain Texture & Ambient Vignette Overlay */
+.paper-texture {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 2;
+  background: 
+    radial-gradient(ellipse at 50% 30%, transparent 60%, rgba(60, 50, 35, 0.07) 100%),
+    radial-gradient(circle at 10% 10%, rgba(212, 139, 56, 0.04) 0%, transparent 40%);
+}
+
+/* Archival Header */
+.archive-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 2.5rem 3.5rem 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.archive-identity .ledger-tag {
+  display: block;
+  font-family: var(--font-archival);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--saffron-accent);
+  margin-bottom: 0.25rem;
+}
+
+.archive-title {
+  font-size: 2.4rem;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  color: var(--ink-charcoal);
+  line-height: 1.1;
+}
+
+.archive-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(237, 230, 214, 0.6);
+  border: 1px solid rgba(184, 138, 68, 0.25);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+.status-indicator {
+  width: 7px;
+  height: 7px;
+  background-color: var(--saffron-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--saffron-accent);
+  animation: pulseBeacon 2.5s infinite ease-in-out;
+}
+
+.status-label {
+  font-family: var(--font-archival);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faded);
+}
+
+/* Stage Layout */
+.specimen-stage {
+  position: relative;
+  z-index: 5;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem 3.5rem 6rem;
+}
+
+.stage-primer {
+  max-width: 580px;
+  margin: 0.5rem 0 3.5rem;
+}
+
+.primer-text {
+  font-size: 1.15rem;
+  color: var(--ink-faded);
+  font-weight: 400;
+}
+
+.primer-text em {
+  color: var(--ink-charcoal);
+  font-style: italic;
+  font-weight: 600;
+}
+
+/* Specimen Glass Tray Grid */
+.specimens-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* Glass Specimen Slide Card */
+.specimen-card {
+  position: relative;
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  padding: 2.2rem 1.8rem 1.5rem;
+  box-shadow: var(--shadow-subtle);
+  backdrop-filter: blur(6px);
+  transition: transform 0.4s var(--transition-smooth), box-shadow 0.4s var(--transition-smooth);
+  cursor: pointer;
+  user-select: none;
+}
+
+.specimen-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 20px 45px rgba(31, 35, 34, 0.12);
+}
+
+.specimen-card.is-unlocked {
+  border-color: rgba(212, 139, 56, 0.6);
+  background: rgba(255, 250, 240, 0.65);
+}
+
+/* Brass Slide Clip Details */
+.specimen-card::before,
+.specimen-card::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  width: 32px;
+  height: 8px;
+  background: linear-gradient(180deg, var(--brass-rim), var(--brass-dark));
+  border-radius: 2px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.specimen-card::before { left: 24px; }
+.specimen-card::after { right: 24px; }
+
+/* Botanical Illustration Stage inside Glass */
+.botanical-art {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.7), transparent 70%);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.specimen-svg {
+  width: 150px;
+  height: 250px;
+  stroke: var(--ink-charcoal);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  transition: stroke 0.3s ease;
+}
+
+.belladonna-art .leaf { fill: rgba(94, 107, 93, 0.12); stroke: var(--sage-accent); }
+.belladonna-art .berry { fill: var(--ink-charcoal); stroke: var(--ink-charcoal); }
+
+.somniferum-art .pod { fill: rgba(184, 138, 68, 0.12); stroke: var(--brass-rim); }
+.somniferum-art .crown { fill: var(--brass-rim); }
+.somniferum-art .leaf-stem { fill: rgba(94, 107, 93, 0.15); }
+
+.lycopodium-art .moss { stroke: var(--sage-accent); }
+.lycopodium-art .spore-cone { fill: rgba(212, 139, 56, 0.2); stroke: var(--saffron-accent); }
+
+/* Hidden Micro-Engraving */
+.hidden-cipher {
+  position: absolute;
+  font-family: var(--font-archival);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: var(--saffron-accent);
+  opacity: 0.15;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+  font-weight: 500;
+}
+
+.specimen-card.is-magnified .hidden-cipher {
+  opacity: 1;
+  transform: scale(1.15);
+  text-shadow: 0 0 10px rgba(212, 139, 56, 0.5);
+}
+
+/* Slide Typographic Label */
+.slide-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(31, 35, 34, 0.08);
+}
+
+.latin-name {
+  font-style: italic;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--ink-charcoal);
+}
+
+.slide-date {
+  font-family: var(--font-archival);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-faded);
+}
+
+/* ==========================================================================
+   THE INVENTED FEATURE: THE TACTILE REFRACTION LOUPE
+   ========================================================================== */
+
+.inspection-loupe {
+  position: fixed;
+  width: 140px;
+  height: 140px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 50;
+  will-change: transform;
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.loupe-rim {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4px solid var(--brass-rim);
+  box-shadow: var(--shadow-loupe), inset 0 0 20px rgba(255, 255, 255, 0.6);
+  position: relative;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.4), rgba(246, 243, 236, 0.15) 70%);
+  backdrop-filter: brightness(1.08) contrast(1.1) saturate(1.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loupe-crosshair {
+  position: absolute;
+  background: rgba(184, 138, 68, 0.35);
+  pointer-events: none;
+}
+
+.loupe-crosshair.horizontal {
+  width: 60%;
+  height: 1px;
+}
+
+.loupe-crosshair.vertical {
+  height: 60%;
+  width: 1px;
+}
+
+.loupe-reading {
+  position: absolute;
+  bottom: -32px;
+  white-space: nowrap;
+  background: var(--ink-charcoal);
+  color: var(--bg-parchment);
+  font-family: var(--font-archival);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.inspection-loupe.is-active .loupe-rim {
+  border-color: var(--saffron-accent);
+  box-shadow: 0 0 30px rgba(212, 139, 56, 0.3), var(--shadow-loupe);
+}
+
+/* ==========================================================================
+   LOCKED FIELD DOSSIER DRAWER
+   ========================================================================== */
+
+.cipher-dossier {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.dossier-tab {
+  background: var(--ink-charcoal);
+  color: var(--bg-parchment);
+  font-family: var(--font-archival);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.dossier-tab:hover {
+  background: var(--saffron-accent);
+  transform: translateY(-2px);
+}
+
+.dossier-body {
+  margin-top: 0.75rem;
+  background: var(--bg-parchment-deep);
+  border: 1px solid rgba(184, 138, 68, 0.3);
+  padding: 1.5rem;
+  border-radius: 6px;
+  width: 320px;
+  box-shadow: 0 16px 40px rgba(31, 35, 34, 0.12);
+  display: none;
+}
+
+.cipher-dossier.is-open .dossier-body {
+  display: block;
+  animation: slideInDossier 0.3s var(--transition-smooth);
+}
+
+.dossier-heading {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.dossier-hint {
+  font-size: 0.85rem;
+  color: var(--ink-faded);
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.cipher-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.cipher-slot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.8rem;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px dashed rgba(31, 35, 34, 0.2);
+  border-radius: 4px;
+  font-family: var(--font-archival);
+  font-size: 0.72rem;
+}
+
+.cipher-slot.is-filled {
+  border-style: solid;
+  border-color: var(--saffron-accent);
+  background: rgba(212, 139, 56, 0.08);
+  color: var(--ink-charcoal);
+  font-weight: 500;
+}
+
+.slot-symbol {
+  font-weight: 600;
+  color: var(--saffron-accent);
+}
+
+.vault-seal-btn {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-archival);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(31, 35, 34, 0.2);
+  color: rgba(31, 35, 34, 0.5);
+  border: none;
+  border-radius: 4px;
+  cursor: not-allowed;
+  transition: all 0.3s ease;
+}
+
+.vault-seal-btn.is-unlocked {
+  background: var(--saffron-accent);
+  color: #FFFFFF;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(212, 139, 56, 0.4);
+}
+
+.vault-seal-btn.is-unlocked:hover {
+  background: #B87226;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   PEAK REVEAL: VAULT MODAL
+   ========================================================================== */
+
+.vault-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(25, 28, 27, 0.65);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.vault-modal.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.vault-modal-card {
+  position: relative;
+  background: var(--bg-parchment);
+  border: 2px solid var(--brass-rim);
+  max-width: 620px;
+  width: 100%;
+  padding: 3rem 2.8rem;
+  border-radius: 6px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  transform: translateY(20px) scale(0.96);
+  transition: transform 0.4s var(--transition-smooth);
+}
+
+.vault-modal.is-active .vault-modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.close-modal-btn {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--ink-faded);
+  cursor: pointer;
+  padding: 0.4rem;
+}
+
+.modal-preface {
+  display: block;
+  font-family: var(--font-archival);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--saffron-accent);
+  margin-bottom: 0.5rem;
+}
+
+.modal-title {
+  font-size: 2.2rem;
+  font-weight: 300;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.modal-journal-entry {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  color: var(--ink-charcoal);
+  margin-bottom: 2rem;
+}
+
+.modal-signature {
+  font-family: var(--font-archival);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-faded);
+  text-align: right;
+}
+
+/* Animations */
+@keyframes pulseBeacon {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes slideInDossier {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile & Touch Responsiveness */
+@media (max-width: 768px) {
+  .archive-header {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.8rem 1.5rem 1rem;
+  }
+  .specimen-stage {
+    padding: 1rem 1.5rem 6rem;
+  }
+  .archive-title {
+    font-size: 1.85rem;
+  }
+  .cipher-dossier {
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+  .dossier-body {
+    width: 280px;
+  }
+  .inspection-loupe {
+    display: none; /* Mobile switches to direct tap-inspection */
+  }
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
